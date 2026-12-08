@@ -18,7 +18,7 @@ body {
     min-height: 90px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-end;
     padding: 20px 5%;
     border-bottom: 1px solid #52678E;
     position: relative;
@@ -27,8 +27,11 @@ body {
 .nav-links {
     display: flex;
     align-items: center;
-    justify-content: space-around;
-    flex: 1;
+    justify-content: center;
+    gap: 45px;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
 }
 
 .nav-links a {
@@ -38,22 +41,20 @@ body {
     letter-spacing: 2px;
 }
 
-/* Paris clock */
-
 .paris-clock {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     align-items: center;
-    margin-left: 35px;
-    min-width: 90px;
+    gap: 8px;
+    margin-left: auto;
+    min-width: 110px;
     font-size: 19px;
     letter-spacing: 2px;
 }
 
 .paris-label {
-    font-size: 11px;
+    font-size: 14px;
     color: #B6C9ED;
-    margin-top: 4px;
 }
 
 /* Main section */

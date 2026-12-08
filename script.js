@@ -10,51 +10,19 @@ const images = [
 const imageOne = document.getElementById("imageOne");
 const imageTwo = document.getElementById("imageTwo");
 const mainSection = document.querySelector(".main-section");
-const dotsContainer = document.getElementById("dots");
 
 let showingFirst = true;
 
-// Paris live clock
-function updateParisTime() {
-    const time = new Intl.DateTimeFormat("en-GB", {
-        timeZone: "Europe/Paris",
-        hour: "2-digit",
-        minute: "2-digit",
-        hourCycle: "h23"
-    }).format(new Date());
-
-    document.getElementById("parisTime").textContent = time;
-}
-
-updateParisTime();
-setInterval(updateParisTime, 1000);
-
-// Preload images
 function preloadImage(path) {
     return new Promise((resolve, reject) => {
         const img = new Image();
-
         img.onload = () => resolve(path);
         img.onerror = () => reject(path);
-
         img.src = path;
     });
 }
 
-// Create dots
-images.forEach((image, index) => {
-    const dot = document.createElement("span");
-
-    dot.className = index === 0 ? "dot active" : "dot";
-
-    dotsContainer.appendChild(dot);
-});
-
-const dots = document.querySelectorAll(".dot");
-
-// Start slideshow
 async function startSlideshow() {
-
     const results = await Promise.all(
         images.map(path =>
             preloadImage(path).catch(error => {
@@ -71,18 +39,17 @@ async function startSlideshow() {
         return;
     }
 
-    // Display first nurse image
+    // Show the first nurse image
     imageOne.src = availableImages[0];
     imageOne.classList.add("visible");
 
-    // Display text after first image
+    // Show text after the first image appears
     mainSection.classList.add("ready");
 
     let currentIndex = 0;
 
-    // Change image every 5 seconds
+    // Automatically change images every 5 seconds
     setInterval(() => {
-
         currentIndex = (currentIndex + 1) % availableImages.length;
 
         const nextImage = showingFirst ? imageTwo : imageOne;
@@ -94,10 +61,6 @@ async function startSlideshow() {
         currentImage.classList.remove("visible");
 
         showingFirst = !showingFirst;
-
-        // Update dots
-        dots.forEach(dot => dot.classList.remove("active"));
-        dots[currentIndex].classList.add("active");
 
     }, 5000);
 }
